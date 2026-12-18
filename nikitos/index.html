@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Никитос: итоги 22 лет</title>
+<meta name="claude:search" content="Поздравительная презентация на день рождения в формате сторис: яркие полноэкранные слайды с фотографиями, смешными подписями и статистикой из переписки двух друзей. Листается тапом или стрелками, в конце торт со свечами, конфетти и мелодия. Похоже на годовые итоги в стиле Wrapped.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Golos+Text:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--coral:#ff5a36;--lime:#c6f432;--blue:#2b50ff;--pink:#ff8ac6;--sun:#ffd84a;--sky:#7fd3ff;--ink:#141414}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#0c0c0c;color:var(--ink);font:16px/1.4 "Golos Text",system-ui,sans-serif;overflow:hidden;transition:background .6s;-webkit-tap-highlight-color:transparent;user-select:none}
+#stage{position:relative;margin:0 auto;height:100dvh;width:min(100vw,calc(100dvh*9/16));overflow:hidden;container-type:size;box-shadow:0 0 80px #0008;touch-action:manipulation}
+@media(min-width:700px){#stage{height:min(100dvh,960px);width:min(100vw,calc(min(100dvh,960px)*9/16));top:50%;translate:0 -50%;border-radius:22px}}
+#bars{position:absolute;z-index:5;top:10px;left:10px;right:10px;display:flex;gap:4px}
+#bars i{flex:1;height:4px;border-radius:2px;background:color-mix(in srgb,currentColor 28%,transparent);overflow:hidden}
+#bars b{display:block;height:100%;width:0;background:currentColor}
+#top{position:absolute;z-index:6;top:22px;left:12px;right:8px;display:flex;align-items:center;gap:8px;font:600 max(13px,3.4cqw)/1 "Golos Text",sans-serif}
+#top .av{width:max(28px,8cqw);aspect-ratio:1;border-radius:50%;background:url(img/p13.jpg) 50% 30%/cover;border:2px solid currentColor}
+#top span{opacity:.75;font-weight:400}
+#top button{margin-left:auto;background:none;border:0;color:inherit;width:44px;height:44px;font:700 18px/1 sans-serif;cursor:pointer;border-radius:50%}
+#top button:focus-visible,.btn:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(14cqw + 20px) 7cqw 8cqw;visibility:hidden;opacity:0;transition:opacity .35s,visibility 0s .35s}
+.slide.on{visibility:visible;opacity:1;transition:opacity .35s}
+.k{font:700 max(13px,3.8cqw)/1.2 "Golos Text",sans-serif;opacity:.8;margin:0 0 3cqw}
+.big{font:900 30cqw/.9 Unbounded,sans-serif;letter-spacing:-.04em;margin:auto 0 4cqw}
+.big.s{font-size:22cqw}
+.t{font:600 max(16px,5.4cqw)/1.25 "Golos Text",sans-serif;margin:0 0 auto;max-width:30ch}
+.h{font:800 max(22px,8.4cqw)/1.02 Unbounded,sans-serif;letter-spacing:-.02em;margin:0 0 3cqw}
+.sub{font:500 max(15px,4.6cqw)/1.3 "Golos Text",sans-serif;margin:0;opacity:.85}
+.ph{flex:1;display:grid;place-items:center;margin-bottom:5cqw;min-height:0}
+.ph img{max-width:88%;max-height:100%;border:max(6px,2.4cqw) solid #fff;border-bottom-width:max(14px,6cqw);box-shadow:0 18px 40px #0005;rotate:var(--r,-3deg);object-fit:contain}
+.ph img.px{width:60%;max-height:none;image-rendering:pixelated}
+.tag{position:absolute;font:800 max(14px,4.6cqw)/1 Unbounded,sans-serif;background:var(--ink);color:var(--lime);padding:2.2cqw 3cqw;border-radius:99px;rotate:7deg;right:6cqw;top:calc(16cqw + 26px)}
+/* entrances */
+.on .a{animation:up .6s cubic-bezier(.2,.9,.3,1.2) both}
+.on .a2{animation-delay:.15s}.on .a3{animation-delay:.35s}.on .a4{animation-delay:.6s}
+.on .ph img{animation:drop .7s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+@keyframes drop{from{opacity:0;transform:scale(.6) rotate(-14deg)}}
+@keyframes pop{from{opacity:0;transform:scale(.7)}}
+/* chat */
+.chat{display:flex;flex-direction:column;gap:2.2cqw;margin:auto 0}
+.chat .d{align-self:center;font:600 max(12px,3.2cqw)/1 "Golos Text";background:#0002;padding:1.6cqw 3cqw;border-radius:99px;margin:2cqw 0}
+.m{max-width:78%;padding:2.6cqw 4cqw;border-radius:5cqw;font:500 max(15px,4.8cqw)/1.25 "Golos Text";background:#fff;color:var(--ink);align-self:flex-start;border-bottom-left-radius:1.4cqw}
+.m.me{align-self:flex-end;background:var(--ink);color:#fff;border-radius:5cqw;border-bottom-right-radius:1.4cqw}
+.m small{display:block;font-size:max(11px,2.8cqw);opacity:.55;margin-bottom:.6cqw;font-weight:700}
+.on .m,.on .chat .d{animation:pop .4s cubic-bezier(.2,.9,.3,1.3) both}
+/* bars */
+.rows{margin:auto 0;display:grid;gap:5cqw}
+.row b{display:block;font:800 max(16px,5cqw)/1 Unbounded;margin-bottom:2cqw}
+.row div{height:13cqw;background:var(--ink);border-radius:3cqw;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1) .3s;display:flex;align-items:center;justify-content:flex-end;padding:0 3cqw;color:var(--lime);font:900 max(15px,5cqw)/1 Unbounded}
+.on .row div{width:var(--w)}
+/* versus */
+.vsh{display:flex;justify-content:space-between;font:800 max(14px,4.4cqw)/1 Unbounded;margin-top:2cqw}
+.vs{margin:auto 0;display:grid;gap:4cqw}
+.vs p{margin:0 0 1.4cqw;text-align:center;font:700 max(14px,4.2cqw)/1 "Golos Text"}
+.vr{display:grid;grid-template-columns:1fr 1fr;gap:1.4cqw}
+.vr div{display:flex}.vr .l{justify-content:flex-end}
+.vr i{font:900 max(13px,4cqw)/1 Unbounded;font-style:normal;height:9cqw;display:flex;align-items:center;padding:0 2.4cqw;border-radius:2cqw;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1) .5s;overflow:hidden;min-width:0}
+.vr .l i{background:var(--ink);color:#fff;justify-content:flex-start}
+.vr .r i{background:var(--coral);color:var(--ink);justify-content:flex-end}
+.on .vr i{width:max(var(--w),14cqw)}
+/* top words */
+.top{margin:auto 0;display:grid;grid-template-columns:1fr 1fr;gap:5cqw}
+.top ol{margin:0;padding:0;list-style:none;display:grid;gap:2.2cqw}
+.top li{display:flex;justify-content:space-between;align-items:baseline;gap:2cqw;font:800 max(15px,5cqw)/1.1 Unbounded;border-bottom:1px solid #fff3;padding-bottom:1.6cqw}
+.top li b{font-size:max(13px,3.8cqw);color:var(--pink)}
+.top em{font:600 max(12px,3.4cqw)/1 "Golos Text";font-style:normal;opacity:.6}
+/* dictionary & quotes */
+.dict{display:grid;gap:3.2cqw;margin:auto 0}
+.dict p{margin:0;font:500 max(14px,4.1cqw)/1.3 "Golos Text"}
+.dict p b{display:block;font:800 max(17px,5.6cqw)/1.1 Unbounded;color:var(--lime);margin-bottom:.8cqw}
+.q{margin:0 0 4cqw;font:700 max(16px,5.2cqw)/1.25 "Golos Text"}
+.q cite{display:block;font:500 max(13px,3.4cqw)/1.3 "Golos Text";font-style:normal;opacity:.7;margin-top:1cqw}
+.wish{margin:auto 0;padding:0;list-style:none;display:grid;gap:4cqw}
+.wish li{font:600 max(15px,4.8cqw)/1.3 "Golos Text";padding-left:8cqw;position:relative}
+.wish li::before{content:"";position:absolute;left:0;top:.35em;width:4.4cqw;aspect-ratio:1;background:var(--ink);border-radius:50%}
+/* cover */
+.name{font:900 19cqw/.86 Unbounded,sans-serif;letter-spacing:-.05em;margin:0}
+.hint{display:flex;justify-content:space-between;align-items:center;font:600 max(13px,3.6cqw)/1.2 "Golos Text"}
+.hint i{font-style:normal;animation:nudge 1.2s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(8px)}}
+/* final */
+.cake{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;margin-bottom:4cqw}
+.cand{display:flex;gap:3cqw;position:relative;z-index:1}
+.cand span{position:relative;font:900 34cqw/.85 Unbounded;color:var(--blue);-webkit-text-stroke:1.4cqw #fff;paint-order:stroke fill}
+.cand span::before{content:"";position:absolute;left:50%;top:-11cqw;width:5cqw;height:8cqw;translate:-50% 0;background:radial-gradient(circle at 50% 70%,#fff6 0 20%,#ffd84a 21% 45%,#ff7a1a 46%);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:flick .18s ease-in-out infinite alternate;transition:opacity .3s,scale .3s}
+.out .cand span::before{opacity:0;scale:.2}
+@keyframes flick{to{transform:rotate(5deg) scaleY(1.12)}}
+.tier{width:72cqw;height:15cqw;background:#fff;border-radius:3cqw 3cqw 1cqw 1cqw;margin-top:-2cqw;position:relative;box-shadow:inset 0 -3cqw 0 #ffd0e6}
+.tier::before{content:"";position:absolute;left:0;right:0;top:0;height:5cqw;background:radial-gradient(circle at 5cqw 0,var(--pink) 4.2cqw,transparent 4.4cqw) 0 0/10cqw 5cqw repeat-x}
+.tier.b{width:86cqw;height:17cqw;background:var(--sun);box-shadow:inset 0 -3cqw 0 #e8bd20;margin-top:0;border-radius:2cqw}
+.tier.b::before{background:radial-gradient(circle at 5cqw 0,#fff 4.2cqw,transparent 4.4cqw) 0 0/10cqw 5cqw repeat-x}
+.plate{width:94cqw;height:3cqw;background:#fff;border-radius:99px;opacity:.9}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 6cqw;border:0;border-radius:99px;background:var(--ink);color:#fff;font:800 max(15px,4.4cqw)/1 Unbounded;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.acts{display:flex;gap:3cqw;flex-wrap:wrap}
+#fx{position:absolute;inset:0;z-index:4;pointer-events:none}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stage" aria-roledescription="сторис">
+  <div id="bars"></div>
+  <div id="top"><div class="av"></div><div>Никитос <span id="when">18 декабря</span></div><button id="pp" aria-label="Пауза">❚❚</button></div>
+  <div id="slides"></div>
+  <canvas id="fx"></canvas>
+</div>
+<script>
+{
+const S = [
+ {t:'cover', bg:'coral'},
+ {t:'big', bg:'ink', fg:'lime', k:'Сначала сухие факты', big:'18 лет', txt:'столько мы знакомы. С четырёх лет. Я тогда ещё не знал, во что ввязываюсь.'},
+ {t:'ph', bg:'sun', img:'p27', px:1, h:'Архивные кадры.', sub:'Качество так себе. Но уже тогда было ясно: растёт ишак.'},
+ {t:'big', bg:'blue', fg:'#fff', k:'Наш чат с 30.08.2022', big:'58 205', s:1, txt:'сообщений. Первое из них — «Ебать». Тон был задан сразу.'},
+ {t:'bars', bg:'lime', k:'Кто больше пишет', rows:[['Лёша',28257],['Никита',21139]], txt:'Никита пишет меньше. Потому что он «ещё не дома».'},
+ {t:'chat', bg:'pink', k:'Самый частый диалог за 4 года', msgs:[[1,'Ты дома?'],[0,'Я еще не дома'],[0,':('],[1,'Когда будешь?'],[0,'Не заю'],[1,'Алень']], cap:'«Ты дома?» — 238 раз. Ответ «да» — легенда.'},
+ {t:'ph', bg:'ink', fg:'#fff', img:'p15', h:'Тот самый «ещё не дома».', sub:'Снято в момент, когда Лёша пишет «ты где» в пятый раз.'},
+ {t:'big', bg:'sun', k:'Фраза «5 мин»', big:'88', txt:'раз Никита обещал быть через 5 минут. Ни одни из них не длились 5 минут.'},
+ {t:'ph', bg:'coral', img:'p03', r:3, h:'«Буду через 5 мин»', sub:'Минута сорок седьмая.'},
+ {t:'big', bg:'ink', fg:'pink', k:'Ночная смена', big:'1 819', s:1, txt:'сообщений Никита написал с полуночи до шести утра. А «спать» сказал 80 раз.'},
+ {t:'ph', bg:'blue', fg:'#fff', img:'p01', h:'«Всё, я спать»', sub:'Через минуту: «доту пойдёшь?»'},
+ {t:'big', bg:'lime', k:'Слово «доту»', big:'201', txt:'раз в чате. Сколько побед — история умалчивает. И правильно делает.'},
+ {t:'ph', bg:'sun', img:'p19', r:2, h:'Взгляд человека, которому до сих пор должны 6 евро.', sub:'«Але, шиншила, где мои 6 евро» — 26.08.2023'},
+ {t:'dict', bg:'ink', fg:'#fff', dur:15000},
+ {t:'chat', bg:'pink', k:'Классика, 02.12.2022', msgs:[[1,'Играть идем?'],[0,'Говорю же ухожу'],[0,'Ты че'],[1,'Ну в натуре алень'],[0,'Реал асел']], cap:'Так звучит настоящая мужская дружба.'},
+ {t:'vs', bg:'sun', k:'Отношения в цифрах', dur:12000, pairs:[['Пишет первым',844,510],['«Пойдём»',277,104],['«Ты где»',99,21],['«Люблю»',14,31],['«Прости»',29,67]], txt:'Лёша бегает, зовёт и ищет. Никита любит и извиняется. Идеальная пара.'},
+ {t:'big', bg:'pink', k:'Вместо «люблю»', big:'126', txt:'раз Лёша отправил Никите 😘. Никита в ответ — 🤣 160 раз. Каждый выражает чувства как умеет.'},
+ {t:'top', bg:'ink', fg:'#fff', dur:12000, L:[['бля',684],['дома',584],['нахуй',432],['ебать',380],['сука',308],['никита',248],['играть',241],['слышь',221]], N:[['бля',537],['ебать',336],['дома',328],['леш',296],['нахуй',257],['пиздец',182],['нихуя',172],['хуй',151]], txt:'«Дома» в топ-3 у обоих. Дружба, построенная на одном вопросе.'},
+ {t:'ph', bg:'sky', img:'p02', r:-2, h:'Официальный портрет нашей дружбы.', sub:'Художник так видит. Мы так живём.'},
+ {t:'ph', bg:'sun', img:'p04', h:'Король двора.', sub:'Нос отрастил сам. Почти без фильтров.'},
+ {t:'ph', bg:'pink', img:'p09', r:3, h:'Карманный Никита.', sub:'Помещается в ладонь. Просит чай и доту.'},
+ {t:'ph', bg:'lime', img:'p12', h:'Никита после зала.', sub:'Ноги не качает. Принципиально.'},
+ {t:'ph', bg:'sky', img:'p14', r:2, h:'Фея Никита.', sub:'Исполняет одно желание: «я ещё не дома».', tag:'✦ магия'},
+ {t:'ph', bg:'sun', img:'p16', h:'Котик.', sub:'Мурчит, если позвать в дс.'},
+ {t:'ph', bg:'blue', fg:'#fff', img:'p10', r:2, h:'Рацион спортсмена.', sub:'2,5 литра и шаурма. Сбалансировано.'},
+ {t:'ph', bg:'coral', img:'p11', h:'«Алло, Лёш, я уже выхожу»', sub:'Пиво только принесли.'},
+ {t:'ph', bg:'ink', fg:'#fff', img:'p07', r:2, h:'Пока все спят, Никита дежурит.', sub:'Никто не просил.'},
+ {t:'ph', bg:'lime', img:'p22', h:'Никита в 3D.', sub:'Даже в Роблоксе: очки, айфон, понты.'},
+ {t:'ph', bg:'pink', img:'p17', r:3, h:'Лицо человека, которому написали «заходи дс» в 9 утра.'},
+ {t:'ph', bg:'ink', fg:'#fff', img:'p26', h:'— Как др отметил?', sub:'— Вискарика чуть выпил. Ну мб чуть больше, чем чуть. (19.12.2025)', tag:'год назад'},
+ {t:'ph', bg:'sun', img:'p21', r:2, h:'Техника безопасности.', sub:'Шлем — есть. Сигарета — на месте.'},
+ {t:'ph', bg:'blue', fg:'#fff', img:'p20', h:'Друг с работы.', sub:'С какой работы — не уточняется.'},
+ {t:'ph', bg:'coral', img:'p23', r:3, h:'Селфи с важным человеком.', sub:'Важный человек до сих пор не в курсе.'},
+ {t:'ph', bg:'ink', fg:'#fff', img:'p24', h:'Его пускают в приличные места.', sub:'Охрана проверяла дважды.'},
+ {t:'ph', bg:'sky', img:'p18', r:2, h:'Отпуск.', sub:'Полотенце ярче, чем его аргументы в споре.'},
+ {t:'ph', bg:'lime', img:'p25', h:'Смотрит на город сверху.', sub:'Ищет, где там Лёша, чтобы написать «я ещё не дома».'},
+ {t:'ph', bg:'sun', img:'p06', r:3, h:'Цепь есть. Футболки нет.', sub:'Это называется стиль.'},
+ {t:'ph', bg:'pink', img:'p05', h:'Даже телефон помнит: 10 сентября 2023.', sub:'С тех пор ничего не изменилось. Кроме носа.'},
+ {t:'ph', bg:'blue', fg:'#fff', img:'p08', r:2, h:'Фото для резюме.', sub:'Опыт: главный из долбаёбов, 22 года.'},
+ {t:'big', bg:'ink', fg:'sun', k:'Соглашение от 24.10.2022', big:'30', txt:'«Если в 30 лет будем одиноки…» До дедлайна 8 лет. Жениться раньше тебе всё ещё нельзя. Договор в силе.', dur:8000},
+ {t:'chat', bg:'coral', k:'Как я поздравлял тебя раньше', msgs:[['d','18 декабря 2022'],[1,'с др алень'],[1,'я чутка забыл'],[1,'но и похуй'],[0,'Спс асел'],['d','18 декабря 2025'],[1,'С др п*дор'],[0,'Спасибо гондон']], cap:'В этот раз я подготовился заранее.', dur:10000},
+ {t:'quotes', bg:'lime', dur:14000},
+ {t:'wish', bg:'sky', dur:13000},
+ {t:'serious', bg:'blue', fg:'#fff', dur:13000},
+ {t:'final', bg:'pink'}
+];
+const C = {coral:'#ff5a36',lime:'#c6f432',blue:'#2b50ff',pink:'#ff8ac6',sun:'#ffd84a',sky:'#7fd3ff',ink:'#141414'};
+const col = v => C[v] || v;
+const DICT = [
+ ['Алень','нежное обращение Лёши к Никите. 60 раз.'],
+ ['Асел','ответ Никиты на «алень». Без вариантов.'],
+ ['Ишак','Никита, когда не берёт трубку. 80 раз.'],
+ ['Сэпэсэ','спасибо, но от души. 56 раз.'],
+ ['Никита здравствуйте','120 «здравствуйте» за 4 года. Вежливые.'],
+ ['Хпхахпха','смех. 301 раз, ни разу не написан одинаково.'],
+ ['Друк','высшая степень доверия. Обычно прямо перед «иди нахуй».']
+];
+const QUOTES = [
+ ['«Я и думаю, какие друзья у тебя. Кроме меня»','Никита, 01.01.2026'],
+ ['«Я не люблю тебя. Я пользуюсь тобой 😪»','Никита, 12.10.2025'],
+ ['«Потом какие-нибудь два еблана таких как мы будут друг другу меня пересылать и смеяться»','Никита, 08.11.2025. Пророк.'],
+ ['«Мы так до 7ми утра сидели» — «Не напоминай 🥹»','29.08.2025']
+];
+const WISH = [
+ 'чтобы «я ещё не дома» случалось только по хорошим причинам',
+ 'денег столько, чтобы 5060 больше не казалась нищей',
+ 'побед в доте больше, чем «прости» в нашем чате (а их 67)',
+ 'и чтобы до 30 всё сложилось. Иначе соглашение в силе'
+];
+const slide = (s, i) => {
+  const st = `background:${col(s.bg)};color:${col(s.fg || 'ink')}`;
+  let h = '';
+  if (s.t === 'cover') h = `
+    <p class="k a">Лёша представляет</p>
+    <h1 class="name a a2">Никитос</h1>
+    <p class="h a a3" style="margin-top:2cqw">Итоги 22 лет жизни</p>
+    <div class="ph"><img src="img/p13.jpg" alt="Никита в ободке Happy Birthday" style="--r:4deg"></div>
+    <div class="hint a a4"><span>18 декабря · главный из долбаёбов</span><i>тапай →</i></div>`;
+  else if (s.t === 'big') h = `
+    <p class="k a">${s.k}</p><p class="big a a2${s.s ? ' s' : ''}">${s.big}</p><p class="t a a3">${s.txt}</p>`;
+  else if (s.t === 'ph') h = `
+    <div class="ph"><img src="img/${s.img}.jpg" alt="" class="${s.px ? 'px' : ''}" style="--r:${s.r || -3}deg"></div>
+    <p class="h a a3">${s.h}</p>${s.sub ? `<p class="sub a a4">${s.sub}</p>` : ''}
+    ${s.tag ? `<span class="tag">${s.tag}</span>` : ''}`;
+  else if (s.t === 'bars') {
+    const mx = Math.max(...s.rows.map(r => r[1]));
+    h = `<p class="k a">${s.k}</p><div class="rows">${s.rows.map(r => `
+      <div class="row"><b>${r[0]}</b><div style="--w:${r[1] / mx * 100}%">${r[1].toLocaleString('ru')}</div></div>`).join('')}</div>
+      <p class="h a a4" style="font-size:max(18px,6cqw)">${s.txt}</p>`;
+  }
+  else if (s.t === 'chat') h = `
+    <p class="k a">${s.k}</p>
+    <div class="chat">${s.msgs.map((m, j) => m[0] === 'd'
+      ? `<span class="d" style="animation-delay:${j * .55}s">${m[1]}</span>`
+      : `<div class="m${m[0] ? ' me' : ''}" style="animation-delay:${j * .55}s"><small>${m[0] ? 'Лёша' : 'Никита'}</small>${m[1]}</div>`).join('')}</div>
+    <p class="h a" style="animation-delay:${s.msgs.length * .55}s;font-size:max(18px,6.4cqw)">${s.cap}</p>`;
+  else if (s.t === 'vs') h = `
+    <p class="h a">${s.k}</p>
+    <div class="vsh a a2"><b>Лёша</b><b>Никита</b></div>
+    <div class="vs">${s.pairs.map((p, j) => { const m = Math.max(p[1], p[2]); return `
+      <div class="a" style="animation-delay:${.3 + j * .3}s"><p>${p[0]}</p>
+      <div class="vr"><div class="l"><i style="--w:${p[1] / m * 100}%">${p[1]}</i></div><div class="r"><i style="--w:${p[2] / m * 100}%">${p[2]}</i></div></div></div>`; }).join('')}</div>
+    <p class="sub a a4" style="animation-delay:2s;font-weight:700">${s.txt}</p>`;
+  else if (s.t === 'top') h = `
+    <p class="h a">Топ слов</p>
+    <div class="top">${[['Лёша', s.L], ['Никита', s.N]].map(([n, l], c) => `<ol><li><b>${n}</b></li>${l.map((w, j) => `<li class="a" style="animation-delay:${.2 + j * .18 + c * .09}s"><span>${w[0]}</span><em>${w[1]}</em></li>`).join('')}</ol>`).join('')}</div>
+    <p class="h a" style="animation-delay:2s;font-size:max(17px,5.6cqw);color:var(--lime)">${s.txt}</p>`;
+  else if (s.t === 'dict') h = `
+    <p class="h a">Словарь нашей дружбы</p>
+    <div class="dict">${DICT.map((d, j) => `<p class="a" style="animation-delay:${.2 + j * .25}s"><b>${d[0]}</b>${d[1]}</p>`).join('')}</div>`;
+  else if (s.t === 'quotes') h = `
+    <p class="h a">Цитаты, которые войдут в учебники</p>
+    <div style="margin:auto 0">${QUOTES.map((q, j) => `<p class="q a" style="animation-delay:${.3 + j * .45}s">${q[0]}<cite>${q[1]}</cite></p>`).join('')}</div>`;
+  else if (s.t === 'wish') h = `
+    <p class="h a">Короче, желаю тебе</p>
+    <ul class="wish">${WISH.map((w, j) => `<li class="a" style="animation-delay:${.3 + j * .5}s">${w}</li>`).join('')}</ul>`;
+  else if (s.t === 'serious') h = `
+    <p class="k a">А если серьёзно</p>
+    <div style="margin:auto 0">
+      <p class="t a a2" style="margin-bottom:5cqw">Никитос, мы дружим с четырёх лет. Это 18 лет «ты дома?», «заходи дс» и «иди нахуй» с любовью.</p>
+      <p class="t a a3" style="margin-bottom:5cqw">Сколько бы раз ты ни был «ещё не дома», я знаю: когда реально надо, ты рядом. Спасибо, что ты есть, друк 🫶</p>
+      <p class="h a a4" style="color:var(--lime)">С днём рождения, алень.</p>
+    </div>`;
+  else if (s.t === 'final') h = `
+    <p class="h a" style="font-size:max(26px,10cqw)">С днём рождения, Никитос!</p>
+    <p class="sub a a2">Загадывай желание и задувай. Потом: ты дома? Заходи дс.</p>
+    <div class="cake a a3"><div class="cand"><span>2</span><span>2</span></div><div class="tier"></div><div class="tier b"></div><div class="plate"></div></div>
+    <div class="acts a a4"><button class="btn" id="blow">Задуть свечи</button><button class="btn ghost" id="again">Ещё раз</button></div>`;
+  return `<section class="slide" style="${st}" aria-label="Слайд ${i + 1}">${h}</section>`;
+};
+const $ = id => document.getElementById(id);
+$('slides').innerHTML = S.map(slide).join('');
+$('bars').innerHTML = S.map(() => '<i><b></b></i>').join('');
+const secs = [...document.querySelectorAll('.slide')], fills = [...document.querySelectorAll('#bars b')];
+const dur = s => s.dur || ({cover: 7000, big: 6500, ph: 5500, chat: 8500, bars: 7000, final: 0})[s.t];
+
+let cur = -1, t0 = 0, el = 0, paused = false, raf;
+function go(i) {
+  if (i < 0 || i >= S.length) return;
+  if (secs[cur]) secs[cur].classList.remove('on');
+  cur = i; el = 0; t0 = performance.now();
+  const s = S[i];
+  secs[i].classList.add('on');
+  fills.forEach((f, j) => f.style.width = j < i ? '100%' : '0');
+  const fg = col(s.fg || 'ink');
+  $('bars').style.color = fg; $('top').style.color = fg;
+  document.body.style.background = `color-mix(in srgb, ${col(s.bg)} 35%, #0c0c0c)`;
+  if (s.t === 'final') { fills[i].style.width = '100%'; secs[i].classList.remove('out'); }
+}
+function tick(now) {
+  const d = dur(S[cur]);
+  if (!paused && d) {
+    el += now - t0;
+    fills[cur].style.width = Math.min(100, el / d * 100) + '%';
+    if (el >= d) go(cur + 1);
+  }
+  t0 = now; raf = requestAnimationFrame(tick);
+}
+function setPause(p) { paused = p; $('pp').textContent = p ? '▶' : '❚❚'; $('pp').setAttribute('aria-label', p ? 'Продолжить' : 'Пауза'); }
+
+// tap / hold
+let down = 0, holdT;
+const stage = $('stage');
+stage.addEventListener('pointerdown', e => {
+  if (e.target.closest('button')) return;
+  down = performance.now();
+  holdT = setTimeout(() => setPause(true), 220);
+});
+stage.addEventListener('pointerup', e => {
+  if (e.target.closest('button') || !down) return;
+  clearTimeout(holdT);
+  const held = performance.now() - down; down = 0;
+  if (held > 220) { setPause(false); return; }
+  const r = stage.getBoundingClientRect();
+  go(e.clientX - r.left < r.width * .3 ? cur - 1 : cur + 1);
+});
+stage.addEventListener('pointercancel', () => { clearTimeout(holdT); down = 0; setPause(false); });
+addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') go(cur + 1);
+  else if (e.key === 'ArrowLeft') go(cur - 1);
+  else if (e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); setPause(!paused); }
+});
+$('pp').addEventListener('click', () => setPause(!paused));
+
+// confetti
+const cv = $('fx'), cx = cv.getContext('2d');
+let parts = [], fxOn = false;
+function confetti() {
+  const r = stage.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+  cv.width = r.width * dpr; cv.height = r.height * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const cols = Object.values(C).concat('#fff');
+  for (let i = 0; i < 180; i++) parts.push({x: r.width / 2, y: r.height * .55, vx: (Math.random() - .5) * 14, vy: -Math.random() * 15 - 5, s: 5 + Math.random() * 7, c: cols[i % cols.length], a: Math.random() * 6, va: (Math.random() - .5) * .4});
+  if (!fxOn) { fxOn = true; requestAnimationFrame(fly); }
+}
+function fly() {
+  const w = cv.width, h = cv.height;
+  cx.clearRect(0, 0, w, h);
+  parts = parts.filter(p => p.y < h);
+  for (const p of parts) {
+    p.vy += .35; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va;
+    cx.save(); cx.translate(p.x, p.y); cx.rotate(p.a); cx.fillStyle = p.c; cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); cx.restore();
+  }
+  if (parts.length) requestAnimationFrame(fly); else { fxOn = false; cx.clearRect(0, 0, w, h); }
+}
+
+// happy birthday tune
+function tune() {
+  try {
+    const A = new (window.AudioContext || window.webkitAudioContext)();
+    const N = {G4:392,A4:440,B4:494,C5:523,D5:587,E5:659,F5:698,G5:784};
+    const song = [['G4',.75],['G4',.25],['A4',1],['G4',1],['C5',1],['B4',2],['G4',.75],['G4',.25],['A4',1],['G4',1],['D5',1],['C5',2],['G4',.75],['G4',.25],['G5',1],['E5',1],['C5',1],['B4',1],['A4',2],['F5',.75],['F5',.25],['E5',1],['C5',1],['D5',1],['C5',2.5]];
+    let t = A.currentTime + .05; const q = .36;
+    for (const [n, l] of song) {
+      const o = A.createOscillator(), g = A.createGain();
+      o.type = 'triangle'; o.frequency.value = N[n];
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.22, t + .02); g.gain.exponentialRampToValueAtTime(.001, t + l * q * .95);
+      o.connect(g).connect(A.destination); o.start(t); o.stop(t + l * q);
+      t += l * q;
+    }
+  } catch (e) {}
+}
+$('blow').addEventListener('click', () => {
+  const f = secs[S.length - 1];
+  if (f.classList.contains('out')) { confetti(); return; }
+  f.classList.add('out'); confetti(); setTimeout(confetti, 600); tune();
+  $('blow').textContent = 'Ещё конфетти';
+});
+$('again').addEventListener('click', () => { $('blow').textContent = 'Задуть свечи'; setPause(false); go(0); });
+
+go(0); raf = requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
