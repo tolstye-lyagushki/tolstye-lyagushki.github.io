@@ -26,6 +26,7 @@ canvas:active{cursor:grabbing}
 .l.on::before{color:#ff9db3}
 .k{color:#ff7a9c}.f{color:#8fc7ff}.s{color:#a9dc9b}.n{color:#f3b77d}.c{color:#7d656d}
 #err{display:none;position:fixed;inset:0;place-items:center;text-align:center;padding:30px;font:18px/1.5 sans-serif}
+.mum #title i{background:#e9b3ff}.mum .l.on{background:#c98bff1c}.mum .l.on::before{color:#e3b8ff}.mum .k{color:#d79bff}
 </style>
 </head>
 <body>
@@ -37,13 +38,16 @@ canvas:active{cursor:grabbing}
 'use strict';
 /* ---------- текст: из ссылки (?w=..&f=..) или из startapp (base64url от {"w","f"}) ---------- */
 const q=new URLSearchParams(location.search), h=new URLSearchParams(location.hash.slice(1));
-let cfg={w:'для тебя',f:'люблю|тебя'};
+let cfg={w:'',f:'',k:''};
 try{
   const sp=q.get('tgWebAppStartParam')||h.get('tgWebAppStartParam')||new URLSearchParams(h.get('tgWebAppData')||'').get('start_param');
   if(sp){const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(sp.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
-    for(const k of ['w','f'])if(typeof o[k]==='string'&&o[k].trim())cfg[k]=o[k]}
+    for(const k of ['w','f','k'])if(typeof o[k]==='string'&&o[k].trim())cfg[k]=o[k]}
 }catch(e){}
-for(const k of ['w','f'])if((q.get(k)||'').trim())cfg[k]=q.get(k);
+for(const k of ['w','f','k'])if((q.get(k)||'').trim())cfg[k]=q.get(k);
+const MUM=cfg.k==='mum'; // цветок: роза или хризантема
+cfg.w=cfg.w||(MUM?'для мамы':'для тебя');cfg.f=cfg.f||(MUM?'мама|я тебя|люблю':'люблю|тебя');
+if(MUM)document.documentElement.classList.add('mum');
 cfg.w=cfg.w.trim().slice(0,40);cfg.f=cfg.f.trim().slice(0,80);
 document.title=cfg.w;
 
@@ -58,9 +62,9 @@ if(h.has('tgWebAppData')||h.has('tgWebAppVersion')){
 function buzz(k){try{if(TG&&TG.isVersionAtLeast('6.1'))TG.HapticFeedback.impactOccurred(k||'light');else if(navigator.vibrate&&navigator.userActivation&&navigator.userActivation.hasBeenActive)navigator.vibrate(k==='medium'?18:9)}catch(e){}}
 
 /* ---------- редактор ---------- */
-const SRC=`# роза из букв
+const SRC=`# ${MUM?'хризантема':'роза'} из букв
 WORD = ${JSON.stringify(cfg.w+' ')}
-PETALS = 38
+PETALS = ${MUM?250:38}
 GOLDEN = 2.39996
 
 def petal(i, s, w, bloom):
@@ -74,11 +78,11 @@ def petal(i, s, w, bloom):
 def shade(n, s, light):
     glow = max(0, dot(n, light))
     rim = (1 - abs(n.z)) ** 3
-    return CRIMSON * glow + PINK * rim
+    return ${MUM?'LILAC * glow + CREAM':'CRIMSON * glow + PINK'} * rim
 
 def draw(screen, t):
     bloom = ease(t / 5)
-    for x, y, n in rose(bloom, yaw=t * 0.3):
+    for x, y, n in ${MUM?'mum':'rose'}(bloom, yaw=t * 0.3):
         ch = WORD[(x + y * 3) % len(WORD)]
         screen.put(x, y, ch, shade(n))
     screen.glow(0.8)
@@ -112,7 +116,7 @@ function prog(v,f){const p=gl.createProgram();for(const [t,s] of [[gl.VERTEX_SHA
   gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
   const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i).name;u[a.replace('[0]','')]=gl.getUniformLocation(p,a)}return{p,u}}
 
-const NP=38;
+const NP=MUM?250:38;
 const rose=prog(`
 layout(location=0) in vec3 a; // s, w, индекс
 uniform float uBloom,uYaw,uPitch,uTime,uGrow; uniform vec2 uScale,uOff;
@@ -138,15 +142,29 @@ vec3 petal(float s,float w,float i){
   float ph=i*2.39996+(r2-.5)*.22+w*hw*narrow;
   return vec3(r*cos(ph),z-.28*t*o,r*sin(ph));
 }
+// хризантема: узкие ложечки по спирали, внутри собраны, снаружи раскинуты
+vec3 mum(float s,float w,float i){
+  float t=i/(NP-1.), r1=h1(i+1.), r2=h1(i+7.3);
+  float o=smoothstep(0.,1.,clamp(uBloom*1.6-(1.-t)*.6,0.,1.));
+  float L=mix(.46,1.04,pow(t,.9))*mix(.42,1.,o)*(.92+.16*r1);
+  float lean=mix(.05,mix(.10,1.60,pow(t,1.15)),o)+(r2-.5)*.14*o;
+  float bend=mix(.55,-.35,smoothstep(.0,.75,t))-.25*(1.-o)+(r1-.5)*.25; // кончик: внутрь или вверх
+  float r=mix(.015,.17,sqrt(t))*mix(.6,1.,o)+L*(sin(lean)*s-bend*.32*s*s*cos(lean));
+  float z=L*(cos(lean)*s+bend*.32*s*s*sin(lean))+.16*(1.-t);
+  float wd=mix(.060,.092,t)*pow(sin(3.14159*pow(mix(.03,.985,s),1.45)),.55)*mix(.7,1.,o);
+  z+=w*w*wd*.75; z+=sin(uTime*1.2+i*.7)*.010*s*t;
+  float ph=i*2.39996+(r2-.5)*.16, c=cos(ph), n=sin(ph), q=w*wd;
+  return vec3(r*c-q*n,z-.12,r*n+q*c);
+}
 vec3 stemC(float s){return vec3(.16*sin(s*2.6),-.12-s*2.3*uGrow,.10*sin(s*3.4));}
 vec3 stem(float s,float w){float R=.050+.05*exp(-s*22.);return stemC(s)+R*vec3(cos(w*3.14159),0.,sin(w*3.14159));}
 vec3 leaf(float s,float w,float k){
   float g=smoothstep(.35,1.,uGrow), side=k<.5?1.:-1.;
-  vec3 b=stemC(k<.5?.40:.58);
-  float x=s*1.02*g, wd=.27*pow(sin(3.14159*pow(s,.75)),.8)*g*(1.+.05*sin(s*60.));
+  vec3 b=stemC(k<.5?${MUM?'.56:.74':'.40:.58'});
+  float x=s*1.02*g, wd=.27*pow(sin(3.14159*pow(s,.75)),.8)*g*(1.+${MUM?'.30*sin(s*24.)':'.05*sin(s*60.)'});
   return b+vec3(side*x,.36*x-.55*x*x+abs(w)*wd*.35,w*wd+.18*x);
 }
-vec3 P(float s,float w){return a.z>=0.?petal(s,w,a.z):a.z>-1.5?stem(s,w):leaf(s,w,-a.z-2.);}
+vec3 P(float s,float w){return a.z>=0.?${MUM?'mum':'petal'}(s,w,a.z):a.z>-1.5?stem(s,w):leaf(s,w,-a.z-2.);}
 vec3 rot(vec3 p){float c=cos(uYaw),s=sin(uYaw);p=vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z);c=cos(uPitch);s=sin(uPitch);return vec3(p.x,c*p.y-s*p.z,s*p.y+c*p.z);}
 void main(){
   float e=.012; vec3 p=P(a.x,a.y);
@@ -169,6 +187,10 @@ void main(){
     vec3 base=mix(vec3(.62,.0,.075),vec3(.93,.035,.17),s*.8+.2*t);
     c=base*(.16+1.25*d)*ao+vec3(1.,.34,.45)*(rim*.26+edge*(.20+.55*d))*ao+vec3(1.,.72,.74)*sp*.30*ao;
     c*=.93+.07*sin(vD.y*34.);
+    ${MUM?`float a2=mix(mix(.85,.16,smoothstep(0.,.45,t)),1.,smoothstep(.10,.85,s))*mix(1.,.62,smoothstep(.45,1.,abs(vD.y)));
+    vec3 b2=mix(vec3(.74,.14,.56),vec3(1.,.52,.80),smoothstep(.15,.85,s)); b2=mix(b2,vec3(1.,.90,.80),smoothstep(.66,1.,s)*.85);
+    b2=mix(vec3(1.,.80,.42),b2,smoothstep(.02,.30,t));
+    c=b2*(mix(.62,.42,smoothstep(0.,.4,t))+.85*d)*a2+vec3(1.,.80,.95)*(rim*.12+sp*.22)*a2;`:''}
   }else{
     vec3 g=vD.w>-1.5?vec3(.20,.46,.20):vec3(.16,.50,.22);
     c=g*(.34+1.0*d)+vec3(.5,.55,.35)*rim*.18;
@@ -207,7 +229,7 @@ void main(){
     vec2 m=mix(from,tp,f)+vec2(-(tp.y-from.y),tp.x-from.x)*.28*sin(f*3.14159);
     m+=vec2((r2-.5)*.5,-.25-.5*r3)*S*g*g;
     pos=m; float tw=.82+.18*sin(uTime*2.5+r*60.);
-    vec3 tc=mix(vec3(1.,.30,.46),vec3(1.,.84,.86),r3*r3*.9+.1)*tw;
+    vec3 tc=mix(${MUM?'vec3(1.,.50,.82),vec3(1.,.93,.82)':'vec3(1.,.30,.46),vec3(1.,.84,.86)'},r3*r3*.9+.1)*tw;
     float ta=tgt.z*smoothstep(0.,.35,f)*(1.-g);
     col=mix(col,tc,step(.001,f)); al=max(al*(1.-smoothstep(0.,.3,f)),ta); sz=mix(sz,.80,f);
   }
@@ -223,18 +245,18 @@ const blur=prog(FS,`in vec2 u;out vec4 o;uniform sampler2D uTex;uniform vec2 uD;
 const back=prog(FS,`in vec2 u;out vec4 o;uniform sampler2D uA,uB;uniform vec2 uRes,uC;uniform float uP;
 float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 void main(){vec2 p=(vec2(u.x,1.-u.y)*uRes-uC)/min(uRes.x,uRes.y*.6);float d=length(p*vec2(1.,.82));
- vec3 c=mix(vec3(.045,.016,.030),vec3(.235,.022,.085)*uP,exp(-d*d*2.3));
+ vec3 c=mix(${MUM?'vec3(.044,.018,.044),vec3(.220,.052,.190)':'vec3(.045,.016,.030),vec3(.235,.022,.085)'}*uP,exp(-d*d*2.3));
  c+=texture(uA,u).rgb*.42+texture(uB,u).rgb*.55; c+=(h(gl_FragCoord.xy)-.5)/170.; o=vec4(c,1.);}`);
 const fly=prog(`layout(location=0) in vec2 q;layout(location=1) in vec4 a;layout(location=2) in vec4 b;uniform vec2 uRes;out vec2 v;out vec3 k; // a:x,y,размер,угол b:наклон,альфа,размытие
 void main(){v=q*2.;k=b.yzx;vec2 p=q*2.*vec2(1.,b.x);float c=cos(a.w),s=sin(a.w);p=mat2(c,s,-s,c)*p*a.z;vec2 x=(a.xy+p)/uRes*2.-1.;gl_Position=vec4(x.x,-x.y,0.,1.);}`,
-`in vec2 v;in vec3 k;out vec4 o;void main(){float y=v.y*.5+.5;float w=.72*sqrt(max(0.,sin(3.14159*pow(clamp(y,0.,1.),.7))));w-=.16*smoothstep(.86,1.,y)*(1.-abs(v.x));
- float a=smoothstep(0.,.10+k.y,w-abs(v.x))*k.x;vec3 c=mix(vec3(.55,.02,.10),vec3(1.,.32,.44),y*.75+.25*v.x);o=vec4(c*a,a);}`);
+`in vec2 v;in vec3 k;out vec4 o;void main(){float y=v.y*.5+.5;float w=${MUM?'.36':'.72'}*sqrt(max(0.,sin(3.14159*pow(clamp(y,0.,1.),.7))));w-=.16*smoothstep(.86,1.,y)*(1.-abs(v.x));
+ float a=smoothstep(0.,.10+k.y,w-abs(v.x))*k.x;vec3 c=mix(${MUM?'vec3(.70,.20,.55),vec3(1.,.76,.88)':'vec3(.55,.02,.10),vec3(1.,.32,.44)'},y*.75+.25*v.x);o=vec4(c*a,a);}`);
 
 /* сетка лепестков */
 const vtx=[],idx=[];
 function sheet(id,nu,nv){const b=vtx.length/3;for(let i=0;i<=nu;i++)for(let j=0;j<=nv;j++)vtx.push(i/nu,j/nv*2-1,id);
   for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){const k=b+i*(nv+1)+j;idx.push(k,k+1,k+nv+1,k+1,k+nv+2,k+nv+1)}}
-for(let i=0;i<NP;i++)sheet(i,18,18);sheet(-1,30,10);sheet(-2,20,8);sheet(-3,20,8);
+for(let i=0;i<NP;i++)MUM?sheet(i,12,4):sheet(i,18,18);sheet(-1,30,10);sheet(-2,20,8);sheet(-3,20,8);
 const buf=(d,t=gl.ARRAY_BUFFER,u=gl.STATIC_DRAW)=>{const b=gl.createBuffer();gl.bindBuffer(t,b);gl.bufferData(t,d,u);return b};
 const attr=(l,n,div)=>{gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,0,0);if(div)gl.vertexAttribDivisor(l,1)};
 const vaoR=gl.createVertexArray();gl.bindVertexArray(vaoR);buf(new Float32Array(vtx));attr(0,3);buf(new Uint16Array(idx),gl.ELEMENT_ARRAY_BUFFER);
